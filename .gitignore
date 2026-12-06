@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.env
+venv_restaurante/
+db.sqlite3
+.vscode/
