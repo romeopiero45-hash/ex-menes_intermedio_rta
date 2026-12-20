@@ -82,7 +82,7 @@ Listado de Pedidos
 
                 <td class="text-center text-nowrap">
 
-                    <a href="/pedidos/{{ pedido.id }}/"
+                    <a href="{% url 'pedido_detail' pedido.pk %}"
                        class="btn btn-info btn-sm">
                         Detalle
                     </a>

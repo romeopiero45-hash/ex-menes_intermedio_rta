@@ -1,0 +1,137 @@
+{% extends 'restaurante/base.html' %}
+
+{% block titulo %}
+Detalle del Pedido
+{% endblock %}
+
+{% block contenido %}
+
+<div class="row justify-content-center">
+
+    <div class="col-md-8">
+
+        <div class="card shadow">
+
+
+
+            <div class="card-header bg-dark text-white">
+
+                <h4 class="mb-0">
+                    Detalle del Pedido N.º {{ pedido.id }}
+                </h4>
+
+            </div>
+
+            <div class="card-body">
+
+
+
+                <h5 class="text-primary">
+                    Datos del pedido
+                </h5>
+
+                <hr>
+
+                <p>
+                    <strong>ID:</strong>
+                    {{ pedido.id }}
+                </p>
+
+                <p>
+                    <strong>Fecha:</strong>
+                    {{ pedido.fecha|date:"d/m/Y" }}
+                </p>
+
+
+
+
+                <h5 class="text-primary mt-4">
+                    Datos del comensal
+                </h5>
+
+                <hr>
+
+                <p>
+                    <strong>Nombre:</strong>
+                    {{ pedido.comensal.nombre }}
+                </p>
+
+                <p>
+                    <strong>Apellido:</strong>
+                    {{ pedido.comensal.apellido }}
+                </p>
+
+                <p>
+                    <strong>DNI:</strong>
+                    {{ pedido.comensal.dni }}
+                </p>
+
+
+
+
+                <h5 class="text-primary mt-4">
+                    Datos del mesero
+                </h5>
+
+                <hr>
+
+                <p>
+                    <strong>Nombre:</strong>
+                    {{ pedido.mesero.nombre }}
+                </p>
+
+                <p>
+                    <strong>Nacionalidad:</strong>
+                    {{ pedido.mesero.nacionalidad }}
+                </p>
+
+                <p>
+                    <strong>Edad:</strong>
+                    {{ pedido.mesero.edad }} años
+                </p>
+
+
+
+
+                <h5 class="text-primary mt-4">
+                    Datos del plato
+                </h5>
+
+                <hr>
+
+                <p>
+                    <strong>Nombre del plato:</strong>
+                    {{ pedido.plato.nombre }}
+                </p>
+
+                <p>
+                    <strong>Precio:</strong>
+
+                    <span class="badge bg-success fs-6">
+                        S/ {{ pedido.plato.precio|floatformat:"2u" }}
+                    </span>
+
+                </p>
+
+            </div>
+
+
+
+            <div class="card-footer text-center">
+
+                <a href="{% url 'pedido_list' %}"
+                   class="btn btn-secondary">
+
+                    Volver al listado
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

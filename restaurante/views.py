@@ -1,6 +1,7 @@
 from django.shortcuts import render
 from django.views.generic import ListView
 from .models import Mesero, Plato, Comensal, Pedido
+from django.views.generic import ListView, DetailView
 
 
 # a) Consultas mediante ORM
@@ -41,3 +42,11 @@ class PedidoListView(ListView):
     template_name = 'restaurante/pedido_list.html'
     context_object_name = 'pedidos'
     ordering = ['-fecha', '-id']
+
+
+
+class PedidoDetailView(DetailView):
+
+    model = Pedido
+    template_name = 'restaurante/pedido_detail.html'
+    context_object_name = 'pedido'

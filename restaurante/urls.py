@@ -24,4 +24,11 @@ urlpatterns = [
         name='pedido_list'
     ),
 
+
+    path(
+        'pedidos/<int:pk>/',
+        views.PedidoDetailView.as_view(),
+        name='pedido_detail'
+    ),
+
 ]
