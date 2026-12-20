@@ -3,10 +3,25 @@ from . import views
 
 urlpatterns = [
 
+
+    path(
+        '',
+        views.PedidoListView.as_view(),
+        name='inicio'
+    ),
+
+
     path(
         'pedidos/estadisticas/',
         views.estadisticas_pedidos,
         name='estadisticas_pedidos'
+    ),
+
+
+    path(
+        'pedidos/',
+        views.PedidoListView.as_view(),
+        name='pedido_list'
     ),
 
 ]
