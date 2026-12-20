@@ -1,7 +1,8 @@
 from django.shortcuts import render
-from django.views.generic import ListView
+from django.views.generic import ListView, DetailView, CreateView
+from django.urls import reverse_lazy
 from .models import Mesero, Plato, Comensal, Pedido
-from django.views.generic import ListView, DetailView
+from .forms import PedidoForm
 
 
 # a) Consultas mediante ORM
@@ -50,3 +51,15 @@ class PedidoDetailView(DetailView):
     model = Pedido
     template_name = 'restaurante/pedido_detail.html'
     context_object_name = 'pedido'
+
+
+
+class PedidoCreateView(CreateView):
+
+    model = Pedido
+
+    form_class = PedidoForm
+
+    template_name = 'restaurante/pedido_form.html'
+
+    success_url = reverse_lazy('pedido_list')

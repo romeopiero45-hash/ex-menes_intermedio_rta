@@ -31,4 +31,11 @@ urlpatterns = [
         name='pedido_detail'
     ),
 
+
+    path(
+        'pedidos/crear/',
+        views.PedidoCreateView.as_view(),
+        name='pedido_create'
+    ),
+
 ]

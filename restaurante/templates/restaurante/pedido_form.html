@@ -1,0 +1,163 @@
+{% extends 'restaurante/base.html' %}
+
+{% block titulo %}
+
+    {% if object %}
+        Editar Pedido
+    {% else %}
+        Registrar Pedido
+    {% endif %}
+
+{% endblock %}
+
+
+{% block contenido %}
+
+<div class="row justify-content-center">
+
+    <div class="col-md-7">
+
+        <div class="card shadow">
+
+
+
+            <div class="card-header bg-dark text-white">
+
+                {% if object %}
+
+                    <h4 class="mb-0">
+                        Editar Pedido N.º {{ object.id }}
+                    </h4>
+
+                {% else %}
+
+                    <h4 class="mb-0">
+                        Registrar Nuevo Pedido
+                    </h4>
+
+                {% endif %}
+
+            </div>
+
+
+
+
+            <div class="card-body">
+
+                <form method="POST">
+
+                    {% csrf_token %}
+
+                    {{ form.non_field_errors }}
+
+
+
+                    <div class="mb-3">
+
+                        <label class="form-label fw-bold"
+                               for="{{ form.fecha.id_for_label }}">
+                            Fecha del pedido
+                        </label>
+
+                        {{ form.fecha }}
+
+                        <div class="text-danger">
+                            {{ form.fecha.errors }}
+                        </div>
+
+                    </div>
+
+
+
+
+                    <div class="mb-3">
+
+                        <label class="form-label fw-bold"
+                               for="{{ form.comensal.id_for_label }}">
+                            Comensal
+                        </label>
+
+                        {{ form.comensal }}
+
+                        <div class="text-danger">
+                            {{ form.comensal.errors }}
+                        </div>
+
+                    </div>
+
+
+
+
+                    <div class="mb-3">
+
+                        <label class="form-label fw-bold"
+                               for="{{ form.mesero.id_for_label }}">
+                            Mesero
+                        </label>
+
+                        {{ form.mesero }}
+
+                        <div class="text-danger">
+                            {{ form.mesero.errors }}
+                        </div>
+
+                    </div>
+
+
+
+
+                    <div class="mb-3">
+
+                        <label class="form-label fw-bold"
+                               for="{{ form.plato.id_for_label }}">
+                            Plato
+                        </label>
+
+                        {{ form.plato }}
+
+                        <div class="text-danger">
+                            {{ form.plato.errors }}
+                        </div>
+
+                    </div>
+
+
+
+
+                    <div class="d-flex justify-content-between mt-4">
+
+                        <a href="{% url 'pedido_list' %}"
+                           class="btn btn-secondary">
+
+                            Cancelar
+
+                        </a>
+
+                        <button type="submit"
+                                class="btn btn-success">
+
+                            {% if object %}
+
+                                Guardar Cambios
+
+                            {% else %}
+
+                                Registrar Pedido
+
+                            {% endif %}
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
