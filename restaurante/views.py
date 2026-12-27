@@ -1,9 +1,11 @@
 from django.shortcuts import render
-from django.views.generic import ListView, DetailView, CreateView
+from django.views.generic import (
+    ListView, DetailView, CreateView, UpdateView, DeleteView
+)
 from django.urls import reverse_lazy
 
 from .models import Mesero, Plato, Comensal, Pedido
-from .forms import PedidoForm
+from .forms import PedidoForm, MeseroForm
 
 from rest_framework.decorators import api_view, permission_classes
 from rest_framework.permissions import AllowAny, IsAuthenticated
@@ -93,7 +95,6 @@ def meseros_mayores_view(request):
     )
 
 
-# Platos con precio mayor o igual a 50
 
 @api_view(['GET'])
 @permission_classes([AllowAny])
@@ -112,3 +113,42 @@ def platos_precio_view(request):
         serializers_class.data,
         status=status.HTTP_200_OK
     )
+
+
+
+class MeseroCreateView(CreateView):
+
+    model = Mesero
+    form_class = MeseroForm
+    template_name = 'restaurante/mesero_form.html'
+    success_url = reverse_lazy('mesero_list')
+
+
+
+class MeseroListView(ListView):
+
+    model = Mesero
+    template_name = 'restaurante/mesero_list.html'
+    context_object_name = 'meseros'
+
+    def get_queryset(self):
+        return Mesero.objects.filter(
+            nacionalidad__iexact='Peruano'
+        ).order_by('id')
+
+
+
+class MeseroUpdateView(UpdateView):
+
+    model = Mesero
+    form_class = MeseroForm
+    template_name = 'restaurante/mesero_form.html'
+    success_url = reverse_lazy('mesero_list')
+
+
+
+class MeseroDeleteView(DeleteView):
+
+    model = Mesero
+    template_name = 'restaurante/mesero_confirm_delete.html'
+    success_url = reverse_lazy('mesero_list')

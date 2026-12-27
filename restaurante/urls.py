@@ -51,4 +51,28 @@ urlpatterns = [
         name='platos_precio'
     ),
 
+    path(
+        'meseros/',
+        views.MeseroListView.as_view(),
+        name='mesero_list'
+    ),
+
+    path(
+        'meseros/crear/',
+        views.MeseroCreateView.as_view(),
+        name='mesero_create'
+    ),
+
+    path(
+        'meseros/<int:pk>/editar/',
+        views.MeseroUpdateView.as_view(),
+        name='mesero_update'
+    ),
+
+    path(
+        'meseros/<int:pk>/eliminar/',
+        views.MeseroDeleteView.as_view(),
+        name='mesero_delete'
+    ),
+
 ]

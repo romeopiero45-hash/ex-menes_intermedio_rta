@@ -1,0 +1,72 @@
+{% extends 'restaurante/base.html' %}
+
+{% block titulo %}
+Eliminar Mesero
+{% endblock %}
+
+{% block contenido %}
+
+<div class="row justify-content-center">
+
+    <div class="col-md-7">
+
+        <div class="card shadow">
+
+            <div class="card-header bg-danger text-white">
+
+                <h4 class="mb-0">
+                    Confirmación de eliminación
+                </h4>
+
+            </div>
+
+            <div class="card-body text-center">
+
+                <div class="alert alert-warning">
+
+                    ¿Está seguro de que desea eliminar
+                    al mesero
+                    <strong>{{ object.nombre }}</strong>?
+
+                </div>
+
+                <p>
+                    <strong>ID:</strong>
+                    {{ object.id }}
+                </p>
+
+                <p>
+                    <strong>Nacionalidad:</strong>
+                    {{ object.nacionalidad }}
+                </p>
+
+                <p>
+                    <strong>Edad:</strong>
+                    {{ object.edad }} años
+                </p>
+
+                <form method="POST">
+
+                    {% csrf_token %}
+
+                    <button type="submit"
+                            class="btn btn-danger">
+                        Confirmar eliminación
+                    </button>
+
+                    <a href="{% url 'mesero_list' %}"
+                       class="btn btn-secondary">
+                        Cancelar
+                    </a>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
