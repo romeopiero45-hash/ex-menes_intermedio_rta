@@ -38,4 +38,17 @@ urlpatterns = [
         name='pedido_create'
     ),
 
+
+    path(
+        'api/meseros/mayores/',
+        views.meseros_mayores_view,
+        name='meseros_mayores'
+    ),
+
+    path(
+        'api/platos/precio/',
+        views.platos_precio_view,
+        name='platos_precio'
+    ),
+
 ]
