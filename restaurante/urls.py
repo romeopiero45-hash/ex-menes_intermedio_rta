@@ -75,4 +75,16 @@ urlpatterns = [
         name='mesero_delete'
     ),
 
+    path(
+        'api/meseros/',
+        views.mesero_api_view,
+        name='mesero_api'
+    ),
+
+    path(
+        'api/meseros/<int:pk>/',
+        views.mesero_details_view,
+        name='mesero_details_api'
+    ),
+
 ]

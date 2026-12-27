@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import render, get_object_or_404
 from django.views.generic import (
     ListView, DetailView, CreateView, UpdateView, DeleteView
 )
@@ -152,3 +152,80 @@ class MeseroDeleteView(DeleteView):
     model = Mesero
     template_name = 'restaurante/mesero_confirm_delete.html'
     success_url = reverse_lazy('mesero_list')
+
+
+
+@api_view(['POST'])
+@permission_classes([IsAuthenticated])
+def mesero_api_view(request):
+
+    if request.method == 'POST':
+
+        serializers_class = MeseroSerializer(
+            data=request.data
+        )
+
+        if serializers_class.is_valid():
+
+            serializers_class.save()
+
+            return Response(
+                serializers_class.data,
+                status=status.HTTP_201_CREATED
+            )
+
+        return Response(
+            serializers_class.errors,
+            status=status.HTTP_400_BAD_REQUEST
+        )
+
+
+
+@api_view(['GET', 'PUT', 'DELETE'])
+@permission_classes([IsAuthenticated])
+def mesero_details_view(request, pk):
+
+    mesero = get_object_or_404(Mesero, pk=pk)
+
+
+    if request.method == 'GET':
+
+        serializers_class = MeseroSerializer(mesero)
+
+        return Response(
+            serializers_class.data,
+            status=status.HTTP_200_OK
+        )
+
+
+
+    elif request.method == 'PUT':
+
+        serializers_class = MeseroSerializer(
+            mesero,
+            data=request.data
+        )
+
+        if serializers_class.is_valid():
+
+            serializers_class.save()
+
+            return Response(
+                serializers_class.data,
+                status=status.HTTP_200_OK
+            )
+
+        return Response(
+            serializers_class.errors,
+            status=status.HTTP_400_BAD_REQUEST
+        )
+
+
+
+    elif request.method == 'DELETE':
+
+        mesero.delete()
+
+        return Response(
+            status=status.HTTP_204_NO_CONTENT
+        )
